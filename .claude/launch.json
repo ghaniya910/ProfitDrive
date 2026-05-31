@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "profit-drive",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "."],
+      "port": 3000,
+      "cwd": "C:\\Users\\HP\\Desktop\\Profit Drive"
+    }
+  ]
+}

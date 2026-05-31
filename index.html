@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit Drive — Design System Preview</title>
+  <link rel="stylesheet" href="profit-drive.css">
+  <style>
+    /* Preview-only styles (not part of design system) */
+    .preview-section {
+      padding: var(--space-8) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .preview-section:last-child { border-bottom: none; }
+    .preview-title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-2);
+    }
+    .preview-subtitle {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-6);
+    }
+    .preview-label {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-1);
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-wide);
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: var(--space-3);
+    }
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .swatch__color {
+      height: 64px;
+      width: 100%;
+    }
+    .swatch__info {
+      padding: var(--space-2) var(--space-3);
+      background: var(--color-surface);
+    }
+    .swatch__name {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+    }
+    .swatch__hex {
+      font-size: var(--font-size-2xs);
+      color: var(--color-text-secondary);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+    .type-row {
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-6);
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-meta {
+      flex-shrink: 0;
+      width: 120px;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-2) 0;
+    }
+    .space-bar {
+      height: 24px;
+      background-color: var(--color-brand-light);
+      border: 1px solid var(--color-brand);
+      border-radius: var(--radius-sm);
+    }
+    .space-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      width: 80px;
+      flex-shrink: 0;
+    }
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-6);
+    }
+    .shadow-box {
+      height: 120px;
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+    }
+    .radius-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: end;
+    }
+    .radius-box {
+      width: 80px;
+      height: 80px;
+      background-color: var(--color-brand-light);
+      border: 2px solid var(--color-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-2xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-brand);
+    }
+    .component-group {
+      margin-bottom: var(--space-8);
+    }
+    .component-group__title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--space-4);
+      color: var(--color-text-primary);
+    }
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+    }
+    .preview-header {
+      padding: var(--space-8) 0 var(--space-12);
+      text-align: center;
+    }
+    .preview-header__logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+    .preview-header__logo-icon {
+      width: 48px;
+      height: 48px;
+      background-color: var(--color-brand);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .preview-header__logo-text {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      letter-spacing: var(--letter-spacing-snug);
+    }
+    .mock-map {
+      background: linear-gradient(135deg, #E8F5EE 0%, #d4eadc 50%, #c6e7d2 100%);
+      border-radius: var(--radius-lg);
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      font-weight: var(--font-weight-medium);
+      position: relative;
+      overflow: hidden;
+    }
+    .mock-map::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 48%, var(--pd-neutral-200) 48%, var(--pd-neutral-200) 52%, transparent 52%),
+        linear-gradient(0deg, transparent 48%, var(--pd-neutral-200) 48%, var(--pd-neutral-200) 52%, transparent 52%);
+      background-size: 60px 60px;
+      opacity: 0.3;
+    }
+    /* Bottom nav demo (static, not fixed) */
+    .bottom-nav-demo {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      right: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      max-width: 400px;
+    }
+    /* Toast demo (static, not fixed) */
+    .toast-demo {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      right: auto;
+      max-width: 400px;
+    }
+    /* Bottom sheet demo (static, not fixed) */
+    .bottom-sheet-demo {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      right: auto;
+      border-radius: var(--radius-3xl) var(--radius-3xl) var(--radius-lg) var(--radius-lg);
+      max-width: 400px;
+      max-height: 300px;
+    }
+    .mock-photo {
+      background: linear-gradient(135deg, var(--pd-neutral-100) 0%, var(--pd-neutral-200) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-tertiary);
+      font-size: var(--font-size-sm);
+    }
+  </style>
+</head>
+<body>
+  <div class="container" style="padding-bottom: var(--space-16);">
+
+    <!-- Header -->
+    <div class="preview-header">
+      <div class="preview-header__logo" style="justify-content: center;">
+        <div class="preview-header__logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <span class="preview-header__logo-text">Profit Drive</span>
+      </div>
+      <p class="text-sm text-secondary" style="margin-bottom: 0;">Design System v1.0.0 — Component & Token Preview</p>
+    </div>
+
+    <!-- ============ COLORS ============ -->
+    <section class="preview-section">
+      <h2 class="preview-title">Colors</h2>
+      <p class="preview-subtitle">Palette-based token system. Pure white canvas with Profit Green as singular accent.</p>
+
+      <p class="preview-label">Brand Green Scale</p>
+      <div class="swatch-grid" style="margin-bottom: var(--space-6);">
+        <div class="swatch">
+          <div class="swatch__color" style="background: #E8F5EE;"></div>
+          <div class="swatch__info"><div class="swatch__name">Green 50</div><div class="swatch__hex">#E8F5EE</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #C6E7D2;"></div>
+          <div class="swatch__info"><div class="swatch__name">Green 100</div><div class="swatch__hex">#C6E7D2</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #9BD4B0;"></div>
+          <div class="swatch__info"><div class="swatch__name">Green 200</div><div class="swatch__hex">#9BD4B0</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #4FAF6F;"></div>
+          <div class="swatch__info"><div class="swatch__name">Green 400</div><div class="swatch__hex">#4FAF6F</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #1A7F42;"></div>
+          <div class="swatch__info"><div class="swatch__name">Green 600 (Brand)</div><div class="swatch__hex">#1A7F42</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #145F32;"></div>
+          <div class="swatch__info"><div class="swatch__name">Green 700 (Hover)</div><div class="swatch__hex">#145F32</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #0E4423;"></div>
+          <div class="swatch__info"><div class="swatch__name">Green 800</div><div class="swatch__hex">#0E4423</div></div>
+        </div>
+      </div>
+
+      <p class="preview-label">Neutral Scale</p>
+      <div class="swatch-grid" style="margin-bottom: var(--space-6);">
+        <div class="swatch">
+          <div class="swatch__color" style="background: #FFFFFF; border: 1px solid #E0E0E0;"></div>
+          <div class="swatch__info"><div class="swatch__name">White (Canvas)</div><div class="swatch__hex">#FFFFFF</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #F7F7F7;"></div>
+          <div class="swatch__info"><div class="swatch__name">Neutral 50</div><div class="swatch__hex">#F7F7F7</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #F2F2F2;"></div>
+          <div class="swatch__info"><div class="swatch__name">Neutral 100</div><div class="swatch__hex">#F2F2F2</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #E0E0E0;"></div>
+          <div class="swatch__info"><div class="swatch__name">Neutral 200</div><div class="swatch__hex">#E0E0E0</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #B0B0B0;"></div>
+          <div class="swatch__info"><div class="swatch__name">Neutral 400</div><div class="swatch__hex">#B0B0B0</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #717171;"></div>
+          <div class="swatch__info"><div class="swatch__name">Neutral 600</div><div class="swatch__hex">#717171</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #222222;"></div>
+          <div class="swatch__info"><div class="swatch__name">Near Black (Text)</div><div class="swatch__hex">#222222</div></div>
+        </div>
+      </div>
+
+      <p class="preview-label">Status Colors</p>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch__color" style="background: #1A7F42;"></div>
+          <div class="swatch__info"><div class="swatch__name">Success</div><div class="swatch__hex">#1A7F42</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #1A73E8;"></div>
+          <div class="swatch__info"><div class="swatch__name">Info</div><div class="swatch__hex">#1A73E8</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #E8A317;"></div>
+          <div class="swatch__info"><div class="swatch__name">Warning</div><div class="swatch__hex">#E8A317</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: #D93025;"></div>
+          <div class="swatch__info"><div class="swatch__name">Error</div><div class="swatch__hex">#D93025</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TYPOGRAPHY ============ -->
+    <section class="preview-section">
+      <h2 class="preview-title">Typography</h2>
+      <p class="preview-subtitle">Inter variable font. Warm weight range (500–700). Negative tracking on headings.</p>
+
+      <div class="type-row">
+        <span class="type-meta">36px / 700</span>
+        <span class="text-4xl">Hero Heading</span>
+      </div>
+      <div class="type-row">
+        <span class="type-meta">30px / 700</span>
+        <span class="text-3xl">Page Title</span>
+      </div>
+      <div class="type-row">
+        <span class="type-meta">24px / 700</span>
+        <span class="text-2xl">Section Heading</span>
+      </div>
+      <div class="type-row">
+        <span class="type-meta">20px / 600</span>
+        <span class="text-xl">Card Title</span>
+      </div>
+      <div class="type-row">
+        <span class="type-meta">18px / 600</span>
+        <span class="text-lg">Sub-heading</span>
+      </div>
+      <div class="type-row">
+        <span class="type-meta">16px / 500</span>
+        <span class="text-base">UI Label / Button</span>
+      </div>
+      <div class="type-row">
+        <span class="type-meta">14px / 400</span>
+        <span class="text-sm">Body text — descriptions, paragraphs, and form hints use this size.</span>
+      </div>
+      <div class="type-row">
+        <span class="type-meta">12px / 500</span>
+        <span class="text-xs">Caption / Tag</span>
+      </div>
+      <div class="type-row">
+        <span class="type-meta">11px / 600</span>
+        <span class="text-2xs" style="text-transform: uppercase;">Micro Label</span>
+      </div>
+    </section>
+
+    <!-- ============ SPACING ============ -->
+    <section class="preview-section">
+      <h2 class="preview-title">Spacing</h2>
+      <p class="preview-subtitle">8px base grid with 4px half-step.</p>
+
+      <div class="space-row"><span class="space-label">4px</span><div class="space-bar" style="width: 4px;"></div></div>
+      <div class="space-row"><span class="space-label">8px</span><div class="space-bar" style="width: 8px;"></div></div>
+      <div class="space-row"><span class="space-label">12px</span><div class="space-bar" style="width: 12px;"></div></div>
+      <div class="space-row"><span class="space-label">16px</span><div class="space-bar" style="width: 16px;"></div></div>
+      <div class="space-row"><span class="space-label">20px</span><div class="space-bar" style="width: 20px;"></div></div>
+      <div class="space-row"><span class="space-label">24px</span><div class="space-bar" style="width: 24px;"></div></div>
+      <div class="space-row"><span class="space-label">32px</span><div class="space-bar" style="width: 32px;"></div></div>
+      <div class="space-row"><span class="space-label">40px</span><div class="space-bar" style="width: 40px;"></div></div>
+      <div class="space-row"><span class="space-label">48px</span><div class="space-bar" style="width: 48px;"></div></div>
+      <div class="space-row"><span class="space-label">64px</span><div class="space-bar" style="width: 64px;"></div></div>
+    </section>
+
+    <!-- ============ SHADOWS ============ -->
+    <section class="preview-section">
+      <h2 class="preview-title">Elevation & Shadows</h2>
+      <p class="preview-subtitle">Three-layer shadow system. Warm, natural lift inspired by Airbnb.</p>
+
+      <div class="shadow-grid">
+        <div class="shadow-box" style="box-shadow: none; border: 1px dashed var(--color-border);">Level 0 — Flat</div>
+        <div class="shadow-box shadow-sm">SM — Subtle</div>
+        <div class="shadow-box shadow-md">MD — Card</div>
+        <div class="shadow-box shadow-lg">LG — Modal</div>
+        <div class="shadow-box shadow-xl">XL — Overlay</div>
+      </div>
+    </section>
+
+    <!-- ============ BORDER RADIUS ============ -->
+    <section class="preview-section">
+      <h2 class="preview-title">Border Radius</h2>
+      <p class="preview-subtitle">Generous, warm radii. 8px buttons, 16–20px cards, 9999px pills.</p>
+
+      <div class="radius-grid">
+        <div>
+          <div class="radius-box" style="border-radius: var(--radius-sm);">8px</div>
+          <p class="text-2xs text-secondary mt-1" style="text-align:center; margin-bottom: 0;">SM</p>
+        </div>
+        <div>
+          <div class="radius-box" style="border-radius: var(--radius-md);">12px</div>
+          <p class="text-2xs text-secondary mt-1" style="text-align:center; margin-bottom: 0;">MD</p>
+        </div>
+        <div>
+          <div class="radius-box" style="border-radius: var(--radius-lg);">16px</div>
+          <p class="text-2xs text-secondary mt-1" style="text-align:center; margin-bottom: 0;">LG</p>
+        </div>
+        <div>
+          <div class="radius-box" style="border-radius: var(--radius-xl);">20px</div>
+          <p class="text-2xs text-secondary mt-1" style="text-align:center; margin-bottom: 0;">XL</p>
+        </div>
+        <div>
+          <div class="radius-box" style="border-radius: var(--radius-2xl);">24px</div>
+          <p class="text-2xs text-secondary mt-1" style="text-align:center; margin-bottom: 0;">2XL</p>
+        </div>
+        <div>
+          <div class="radius-box" style="border-radius: var(--radius-3xl);">32px</div>
+          <p class="text-2xs text-secondary mt-1" style="text-align:center; margin-bottom: 0;">3XL</p>
+        </div>
+        <div>
+          <div class="radius-box" style="border-radius: var(--radius-full); width: 80px; height: 80px;">Full</div>
+          <p class="text-2xs text-secondary mt-1" style="text-align:center; margin-bottom: 0;">Pill</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPONENTS ============ -->
+    <section class="preview-section">
+      <h2 class="preview-title">Components</h2>
+      <p class="preview-subtitle">Base component catalog built from design tokens.</p>
+
+      <!-- Buttons -->
+      <div class="component-group">
+        <h3 class="component-group__title">Buttons</h3>
+        <div class="component-row" style="margin-bottom: var(--space-4);">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+        </div>
+        <div class="component-row" style="margin-bottom: var(--space-4);">
+          <button class="btn btn-primary btn-sm">Small Primary</button>
+          <button class="btn btn-outline btn-sm">Small Outline</button>
+        </div>
+        <div class="component-row">
+          <button class="btn btn-icon" aria-label="Add">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button class="btn btn-icon" aria-label="Heart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div style="position:relative; display:inline-block;">
+            <button class="btn btn-fab" style="position:relative; bottom:auto; right:auto;" aria-label="Add property">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="component-group">
+        <h3 class="component-group__title">Status Badges</h3>
+        <div class="component-row">
+          <span class="badge badge-new">New</span>
+          <span class="badge badge-flagged">Flagged</span>
+          <span class="badge badge-contacted">Contacted</span>
+          <span class="badge badge-contract">Under Contract</span>
+          <span class="badge badge-closed">Closed</span>
+          <span class="badge badge-skipped">Skipped</span>
+        </div>
+      </div>
+
+      <!-- Chips -->
+      <div class="component-group">
+        <h3 class="component-group__title">Filter Chips</h3>
+        <div class="chip-group" style="max-width: 500px;">
+          <button class="chip active">All</button>
+          <button class="chip">Vacant</button>
+          <button class="chip">Distressed</button>
+          <button class="chip">Pre-Foreclosure</button>
+          <button class="chip">Tax Delinquent</button>
+          <button class="chip">Absentee Owner</button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="component-group">
+        <h3 class="component-group__title">Search Bar</h3>
+        <div style="max-width: 480px;">
+          <div class="search-bar">
+            <svg class="search-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input class="search-bar__input" type="text" placeholder="Search address, city, or ZIP...">
+            <button class="search-bar__filter" aria-label="Filters">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Fields -->
+      <div class="component-group">
+        <h3 class="component-group__title">Input Fields</h3>
+        <div style="max-width: 360px; display: flex; flex-direction: column; gap: var(--space-4);">
+          <div class="form-group">
+            <label class="form-label" for="address">Property Address</label>
+            <input class="form-input" type="text" id="address" placeholder="123 Main St">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="notes">Notes</label>
+            <input class="form-input error" type="text" id="notes" value="Vacant lot, boarded windows">
+            <span class="form-error">Please provide more detail about the property condition.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="zip">ZIP Code</label>
+            <input class="form-input" type="text" id="zip" placeholder="78701" disabled>
+            <span class="form-hint">Auto-filled from map location</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Pins -->
+      <div class="component-group">
+        <h3 class="component-group__title">Map Pins</h3>
+        <div class="component-row">
+          <div style="text-align: center;">
+            <div class="map-pin map-pin-new"></div>
+            <p class="text-2xs text-secondary mt-1" style="margin-bottom:0;">New</p>
+          </div>
+          <div style="text-align: center;">
+            <div class="map-pin map-pin-flagged"></div>
+            <p class="text-2xs text-secondary mt-1" style="margin-bottom:0;">Flagged</p>
+          </div>
+          <div style="text-align: center;">
+            <div class="map-pin map-pin-contacted"></div>
+            <p class="text-2xs text-secondary mt-1" style="margin-bottom:0;">Contacted</p>
+          </div>
+          <div style="text-align: center;">
+            <div class="map-pin map-pin-contract"></div>
+            <p class="text-2xs text-secondary mt-1" style="margin-bottom:0;">Contract</p>
+          </div>
+          <div style="text-align: center;">
+            <div class="map-pin map-pin-closed"></div>
+            <p class="text-2xs text-secondary mt-1" style="margin-bottom:0;">Closed</p>
+          </div>
+          <div style="text-align: center;">
+            <div class="map-pin map-pin-skipped"></div>
+            <p class="text-2xs text-secondary mt-1" style="margin-bottom:0;">Skipped</p>
+          </div>
+          <div style="text-align: center;">
+            <div class="map-pin map-pin-flagged selected"></div>
+            <p class="text-2xs text-secondary mt-1" style="margin-bottom:0;">Selected</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property Card -->
+      <div class="component-group">
+        <h3 class="component-group__title">Property Card</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-6);">
+          <!-- Full Card -->
+          <div class="property-card">
+            <div class="property-card__image">
+              <div class="mock-photo" style="width: 100%; height: 100%;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.4;">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </div>
+              <div class="property-card__badge">
+                <span class="badge badge-flagged">Flagged</span>
+              </div>
+            </div>
+            <div class="property-card__body">
+              <h4 class="property-card__address">1847 Oak Valley Dr</h4>
+              <p class="property-card__owner" style="margin-bottom: var(--space-3);">Owner: Robert & Linda Chen</p>
+              <div class="property-card__details">
+                <span>3 bed</span>
+                <span>2 bath</span>
+                <span>1,840 sqft</span>
+                <span>Built 1978</span>
+              </div>
+              <div class="property-card__actions">
+                <button class="btn btn-primary btn-sm" style="flex: 1;">Contact Owner</button>
+                <button class="btn btn-outline btn-sm">Skip</button>
+                <button class="btn btn-icon btn-sm" aria-label="Save" style="min-width: 36px; min-height: 36px; padding: var(--space-2);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Card -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <p class="preview-label" style="margin-bottom: 0;">Compact Variant</p>
+            <div class="property-card-compact">
+              <div class="property-card-compact__image">
+                <div class="mock-photo" style="width: 100%; height: 100%;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.4;">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="property-card-compact__body">
+                <p class="property-card-compact__address">2301 Elm Creek Blvd</p>
+                <span class="property-card-compact__meta">Vacant Lot &middot; Tax Delinquent</span>
+                <span class="badge badge-new mt-2" style="align-self: flex-start;">New</span>
+              </div>
+            </div>
+            <div class="property-card-compact">
+              <div class="property-card-compact__image">
+                <div class="mock-photo" style="width: 100%; height: 100%;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.4;">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="property-card-compact__body">
+                <p class="property-card-compact__address">4510 Riverside Ave</p>
+                <span class="property-card-compact__meta">3 bed &middot; 1 bath &middot; 1,200 sqft</span>
+                <span class="badge badge-contacted mt-2" style="align-self: flex-start;">Contacted</span>
+              </div>
+            </div>
+            <div class="property-card-compact">
+              <div class="property-card-compact__image">
+                <div class="mock-photo" style="width: 100%; height: 100%;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.4;">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="property-card-compact__body">
+                <p class="property-card-compact__address">789 Commerce St</p>
+                <span class="property-card-compact__meta">Commercial &middot; Absentee Owner</span>
+                <span class="badge badge-contract mt-2" style="align-self: flex-start;">Under Contract</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="component-group">
+        <h3 class="component-group__title">Bottom Navigation</h3>
+        <nav class="bottom-nav bottom-nav-demo">
+          <button class="bottom-nav__item active">
+            <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+            </svg>
+            <span class="bottom-nav__label">Drive</span>
+          </button>
+          <button class="bottom-nav__item">
+            <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span class="bottom-nav__label">Properties</span>
+          </button>
+          <button class="bottom-nav__item">
+            <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span class="bottom-nav__label">Routes</span>
+          </button>
+          <button class="bottom-nav__item">
+            <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span class="bottom-nav__label">Contacts</span>
+          </button>
+          <button class="bottom-nav__item">
+            <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+            </svg>
+            <span class="bottom-nav__label">More</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Sheet -->
+      <div class="component-group">
+        <h3 class="component-group__title">Bottom Sheet</h3>
+        <div class="bottom-sheet bottom-sheet-demo">
+          <div class="bottom-sheet__handle"></div>
+          <div class="bottom-sheet__content">
+            <h4 style="margin-bottom: var(--space-3);">Nearby Properties</h4>
+            <p class="text-sm text-secondary" style="margin-bottom: var(--space-4);">12 properties found in this area</p>
+            <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+              <div class="property-card-compact">
+                <div class="property-card-compact__image">
+                  <div class="mock-photo" style="width: 100%; height: 100%;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="opacity: 0.4;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  </div>
+                </div>
+                <div class="property-card-compact__body">
+                  <p class="property-card-compact__address">1203 Pecan Grove Ln</p>
+                  <span class="property-card-compact__meta">4 bed &middot; 2 bath &middot; Vacant</span>
+                </div>
+              </div>
+              <div class="property-card-compact">
+                <div class="property-card-compact__image">
+                  <div class="mock-photo" style="width: 100%; height: 100%;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="opacity: 0.4;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  </div>
+                </div>
+                <div class="property-card-compact__body">
+                  <p class="property-card-compact__address">556 W 6th Street</p>
+                  <span class="property-card-compact__meta">Boarded &middot; Tax Delinquent</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="component-group">
+        <h3 class="component-group__title">Toast / Snackbar</h3>
+        <div class="toast toast-demo">
+          <span>Property saved to your list</span>
+          <button class="toast__action">View</button>
+        </div>
+      </div>
+
+      <!-- Avatar -->
+      <div class="component-group">
+        <h3 class="component-group__title">Avatars</h3>
+        <div class="component-row">
+          <div class="avatar avatar-sm">RC</div>
+          <div class="avatar">AQ</div>
+          <div class="avatar avatar-lg">JD</div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="component-group">
+        <h3 class="component-group__title">Empty State</h3>
+        <div style="max-width: 400px; background: var(--color-surface-secondary); border-radius: var(--radius-lg);">
+          <div class="empty-state">
+            <svg class="empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+            </svg>
+            <h4 class="empty-state__title">No routes yet</h4>
+            <p class="empty-state__description" style="margin-bottom: 0;">Start driving to automatically record your first route and discover properties.</p>
+            <button class="btn btn-primary">Start Driving</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAP LAYOUT MOCKUP ============ -->
+    <section class="preview-section">
+      <h2 class="preview-title">Layout: Map View</h2>
+      <p class="preview-subtitle">Map-primary layout with floating search, pins, and FAB.</p>
+
+      <div class="mock-map" style="position: relative;">
+        <!-- Floating search -->
+        <div style="position: absolute; top: var(--space-4); left: var(--space-4); right: var(--space-4); z-index: 2;">
+          <div class="search-bar">
+            <svg class="search-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input class="search-bar__input" type="text" placeholder="Search neighborhood...">
+            <button class="search-bar__filter" aria-label="Filters">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Map pins scattered -->
+        <div class="map-pin map-pin-flagged" style="position: absolute; top: 35%; left: 25%;"></div>
+        <div class="map-pin map-pin-new" style="position: absolute; top: 50%; left: 40%;"></div>
+        <div class="map-pin map-pin-contacted" style="position: absolute; top: 30%; left: 60%;"></div>
+        <div class="map-pin map-pin-flagged selected" style="position: absolute; top: 55%; left: 70%;"></div>
+        <div class="map-pin map-pin-contract" style="position: absolute; top: 65%; left: 35%;"></div>
+        <div class="map-pin map-pin-new" style="position: absolute; top: 45%; left: 80%;"></div>
+
+        <!-- FAB -->
+        <button class="btn btn-fab" style="position: absolute; bottom: var(--space-4); right: var(--space-4); z-index: 2;" aria-label="Add property">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+
+        <span style="position: relative; z-index: 1; font-size: var(--font-size-sm);">Map View Mockup</span>
+      </div>
+    </section>
+
+  </div>
+  <!-- View Switcher -->
+  <div style="position:fixed;top:16px;right:16px;z-index:1001;display:flex;background:white;border-radius:9999px;box-shadow:0 4px 12px rgba(0,0,0,0.08),0 8px 24px rgba(0,0,0,0.12);padding:4px;font-family:'Inter',sans-serif;">
+    <a href="index.html" style="padding:7px 16px;border-radius:9999px;font-size:12px;font-weight:600;text-decoration:none;background:#FF5A5F;color:white;">Design System</a>
+    <a href="app.html" style="padding:7px 16px;border-radius:9999px;font-size:12px;font-weight:600;text-decoration:none;color:#717171;transition:all 0.15s;">App</a>
+  </div>
+</body>
+</html>
